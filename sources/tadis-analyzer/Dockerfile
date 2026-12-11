@@ -1,5 +1,5 @@
 # stage: build
-FROM node:26.3.1-alpine@sha256:a2dc166a387cc6ca1e62d0c8e265e49ca985d6e60abc9fe6e6c3d6ce8e63f606 as build
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb as build
 
 RUN mkdir -p /app/src
 COPY src /app/src/
@@ -12,7 +12,7 @@ RUN npm run test
 RUN npm run build
 
 # stage: install prod packages & run
-FROM node:26.3.1-alpine@sha256:a2dc166a387cc6ca1e62d0c8e265e49ca985d6e60abc9fe6e6c3d6ce8e63f606
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 
 RUN apk update && apk add --no-cache openssh-client git bash
 
